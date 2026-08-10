@@ -3,6 +3,11 @@ import java.util.HashSet;
 import javax.swing.*;
 import java.util.Random;
 import java.awt.event.*;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.util.Scanner;
+import java.io.IOException;
 
 
 public class PacMan extends JPanel implements ActionListener,KeyListener{
@@ -126,6 +131,7 @@ public class PacMan extends JPanel implements ActionListener,KeyListener{
     int lives=3;
     boolean gameOver=false;
     boolean gameWon=false;
+    int highScore=0;
 
 PacMan() {
     setPreferredSize(new Dimension(boardWidth,boardHeight));
@@ -151,6 +157,7 @@ PacMan() {
     }
     gameLoop=new Timer(50,this);
     gameLoop.start();
+    loadHighScore();
 
 }
 
@@ -239,6 +246,7 @@ else {
 else {
     g.setColor(Color.WHITE);
     g.drawString("x" + String.valueOf(lives) + " score: " + String.valueOf(score), tileSize/2, tileSize/2);
+    g.drawString("high score:" + highScore, tileSize/2, tileSize/2 + 25);
 }
 }
 
@@ -268,6 +276,10 @@ public void move () {
             lives -=1;
             if (lives==0) {
                 gameOver=true;
+                if (score>highScore) {
+                    highScore=score;
+                    saveHighScore();
+                }
                 return;
             }
         
@@ -301,7 +313,34 @@ public void move () {
                 score +=500;
                 gameWon=true;
                 gameOver=true;
+                if (score>highScore) {
+                    highScore=score;
+                    saveHighScore();
+                }
                 gameLoop.stop();
+        }
+    }
+    public void loadHighScore() {
+        try {
+            File file=new File("highScore.txt");
+            if (file.exists()) {
+                Scanner scanner=new Scanner(file);
+                highScore=scanner.nextInt();
+                scanner.close();
+            }
+        } catch (Exception e) {
+            highScore=0;
+        }
+    }
+    public void saveHighScore() {
+        try {
+            FileWriter fileWriter=new FileWriter("highScore.txt");
+            PrintWriter writer = new PrintWriter(fileWriter);
+            writer.println(highScore);
+            writer.close();
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
     
@@ -373,7 +412,7 @@ public void keyReleased(KeyEvent e) {
     
     else if (e.getKeyCode()==KeyEvent.VK_RIGHT) {
         pacman.updateDirection('R');
- if (score>0) {
+         if (score>0) {
             score--;
         }
     }
