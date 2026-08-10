@@ -354,15 +354,28 @@ public void keyReleased(KeyEvent e) {
     }
     if (e.getKeyCode()==KeyEvent.VK_UP) {
         pacman.updateDirection('U');
+         if (score>0) {
+            score--;
+        }
     }
     else if (e.getKeyCode()==KeyEvent.VK_DOWN) {
         pacman.updateDirection('D');
-    }
+         if (score>0) {
+            score--;
+        }
+        }
     else if (e.getKeyCode()==KeyEvent.VK_LEFT) {
         pacman.updateDirection('L');
-    }
+         if (score>0) {
+            score--;
+        }
+        }
+    
     else if (e.getKeyCode()==KeyEvent.VK_RIGHT) {
         pacman.updateDirection('R');
+ if (score>0) {
+            score--;
+        }
     }
 
     if (pacman.direction=='U') {
