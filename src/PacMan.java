@@ -38,8 +38,8 @@ public class PacMan extends JPanel implements ActionListener,KeyListener{
             this.y +=this.velocityY;
             for (Block wall:walls) {
                 if (collision(this,wall)) {
-                    this.x +=this.velocityX;
-                    this.y +=this.velocityY;
+                    this.x -=this.velocityX;
+                    this.y -=this.velocityY;
                     this.direction=previousDirection;
                     updateVelocity();
                 }
@@ -115,6 +115,8 @@ public class PacMan extends JPanel implements ActionListener,KeyListener{
     Block pacman;
 
     Timer gameLoop;
+    char[] directions = {'U','D','L','R'};
+    Random random=new Random();
 
 PacMan() {
     setPreferredSize(new Dimension(boardWidth,boardHeight));
@@ -134,6 +136,10 @@ PacMan() {
     pacmanRightImage=new ImageIcon(getClass().getResource("./pacmanRight.png")).getImage();
     
     loadMap();
+    for (Block ghost : ghosts) {
+        char newDirection=directions[random.nextInt(4)];
+        ghost.updateDirection(newDirection);
+    }
     gameLoop=new Timer(50,this);
     gameLoop.start();
 
@@ -218,8 +224,24 @@ public void move () {
         }
     }
 
-
-}
+    //check collision with ghost
+    for (Block ghost:ghosts) {
+        if  (ghost.y==tileSize*9 && ghost.direction != 'U' && ghost.direction !='D') {
+            ghost.updateDirection('U');
+        }
+        ghost.x +=ghost.velocityX;
+        ghost.y +=ghost.velocityY;
+        for (Block wall:walls) {
+            if (collision(ghost,wall) || ghost.x<=0 || ghost.x + ghost.width>=boardWidth) {
+                ghost.x -=ghost.velocityX;
+                ghost.y -=ghost.velocityY;
+                char newDirection=directions[random.nextInt(4)];
+                ghost.updateDirection(newDirection);
+            }
+            }
+            }
+        }
+    
 
 public boolean collision(Block a,Block b) {
     return a.x<b.x+b.width &&
