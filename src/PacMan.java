@@ -226,14 +226,14 @@ if (gameWon) {
     g.drawString("YOU WON ! score :"+ String.valueOf(score), tileSize/2, tileSize/2);
     g.setFont(new Font("Arial",Font.BOLD,14));
     g.setColor(Color.GREEN);
-    g.drawString("press any key to play again", tileSize/2, tileSize/2);
+    g.drawString("press any key to play again", tileSize/2, tileSize/2 +30);
 }
 else {
-    g.setColor(Color.GREEN);
+    g.setColor(Color.RED);
     g.drawString("GAME OVER ! score:" + String.valueOf(score), tileSize/2, tileSize/2);
     g.setFont(new Font("Arial",Font.BOLD, 14));
     g.setColor(Color.RED);
-    g.drawString("press any key to play again", tileSize/2, tileSize/2);
+    g.drawString("press any key to play again", tileSize/2, tileSize/2 +30);
 }    
 }
 else {
@@ -245,6 +245,13 @@ else {
 public void move () {
     pacman.x +=pacman.velocityX;
     pacman.y +=pacman.velocityY;
+
+    if (pacman.x+pacman.width<0) {
+        pacman.x=boardWidth;
+    }
+    else if (pacman.x>boardWidth) {
+        pacman.x= -pacman.width;
+    }
 
     //check collision with wall
     for (Block wall:walls) {
@@ -259,6 +266,11 @@ public void move () {
     for (Block ghost:ghosts) {
         if (collision(ghost,pacman)) {
             lives -=1;
+            if (lives==0) {
+                gameOver=true;
+                return;
+            }
+        
             resetPositions();
         }
         if  (ghost.y==tileSize*9 && ghost.direction != 'U' && ghost.direction !='D') {
@@ -284,7 +296,14 @@ public void move () {
                 }
             }
             foods.remove(foodEaten);
+
+            if (foods.isEmpty()) {
+                score +=500;
+                gameWon=true;
+                gameOver=true;
+                gameLoop.stop();
         }
+    }
     
 
 public boolean collision(Block a,Block b) {
@@ -309,12 +328,13 @@ public void resetPositions() {
 public void actionPerformed(ActionEvent e) {
     move();
     repaint();
+    if (gameOver) {
+        gameLoop.stop();
+    }
 }
 
 @Override
 public void keyTyped(KeyEvent e) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'keyTyped'");
 }
 
 @Override
@@ -323,6 +343,15 @@ public void keyPressed(KeyEvent e) {
 
 @Override
 public void keyReleased(KeyEvent e) {
+    if (gameOver) {
+        loadMap();
+        resetPositions();
+        lives=3;
+        score=0;
+        gameOver=false;
+        gameWon=false;
+        gameLoop.start();
+    }
     if (e.getKeyCode()==KeyEvent.VK_UP) {
         pacman.updateDirection('U');
     }
