@@ -197,6 +197,25 @@ for(Block food:foods) {
 public void move () {
     pacman.x +=pacman.velocityX;
     pacman.y +=pacman.velocityY;
+
+    //check collision with wall
+    for (Block wall:walls) {
+        if (collision(pacman,wall)) {
+            pacman.x -=pacman.velocityX;
+            pacman.y -=pacman.velocityY;
+            break;
+        }
+    }
+
+
+}
+
+public boolean collision(Block a,Block b) {
+    return a.x<b.x+b.width &&
+           a.x+a.width>b.x &&
+           a.y<b.y+b.height &&
+           a.y+a.height>b.y;
+    
 }
 
 @Override
