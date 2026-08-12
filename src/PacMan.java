@@ -8,6 +8,7 @@ import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.Scanner;
 import java.io.IOException;
+import javax.sound.sampled.*;
 
 
 public class PacMan extends JPanel implements ActionListener,KeyListener{
@@ -125,6 +126,7 @@ public class PacMan extends JPanel implements ActionListener,KeyListener{
     Block pacman;
 
     Timer gameLoop;
+    Clip music;
     char[] directions = {'U','D','L','R'};
     Random random=new Random();
     int score=0;
@@ -151,6 +153,18 @@ PacMan() {
     pacmanRightImage=new ImageIcon(getClass().getResource("./pacmanRight.png")).getImage();
     
     loadMap();
+
+    try {
+    music = AudioSystem.getClip();
+    music.open(AudioSystem.getAudioInputStream(
+        getClass().getResource("music.wav")
+    ));
+    music.loop(Clip.LOOP_CONTINUOUSLY);
+    music.start();
+} catch (Exception e) {
+    e.printStackTrace();
+}
+
     for (Block ghost : ghosts) {
         char newDirection=directions[random.nextInt(4)];
         ghost.updateDirection(newDirection);
@@ -160,6 +174,7 @@ PacMan() {
     loadHighScore();
 
 }
+
 
 public void loadMap() {
     walls=new HashSet<Block>();
