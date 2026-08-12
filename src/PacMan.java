@@ -384,6 +384,9 @@ public void actionPerformed(ActionEvent e) {
     repaint();
     if (gameOver) {
         gameLoop.stop();
+        if (music !=null) {
+            music.stop();
+        }
     }
 }
 
@@ -404,6 +407,13 @@ public void keyReleased(KeyEvent e) {
         score=0;
         gameOver=false;
         gameWon=false;
+
+        if (music !=null) {
+            music.setFramePosition(0);
+
+            music.loop(Clip.LOOP_CONTINUOUSLY);
+            music.start();
+        }
         gameLoop.start();
     }
     if (e.getKeyCode()==KeyEvent.VK_UP) {
