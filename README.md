@@ -1,18 +1,24 @@
-## Getting Started
+# PacMan Game
+## setup
+1. install JDK
+2. install Visual Studio Code
+3. install Extention Pack for java
+4. use ctrl+shift+p and start coding
+## runtime environment
+1. java version:17
+2. IDE:Visual Studio Code
+## libraries
+1. javax.swing.JFrame
+2. java.awt.*;
+3. java.util.HashSet;
+4. javax.swing.*;
+5. java.util.Random;
+6. java.awt.event.*;
+7. java.io.File;
+8. java.io.FileWriter;
+9. java.io.PrintWriter;
+10. java.util.Scanner;
+11. java.io.IOException;
+12. javax.sound.sampled.*;
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
 
-## Folder Structure
-
-The workspace contains two folders by default, where:
-
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
